@@ -49,6 +49,19 @@ public class UserLoginTest {
                 .body("message", equalTo(USER_INCORRECT_FIELDS));
     }
 
+    @Test
+    @DisplayName("Check impossible of logging in with invalid password")
+    @Description("The test checks the handling of incorrect requests")
+    public void loginWithInvalidPasswordFailsTest() {
+        loginUser(EMAIL, "WrongPass!")
+                .then()
+                .log().all()
+                .statusCode(SC_UNAUTHORIZED)
+                .body("success", equalTo(false))
+                .and()
+                .body("message", equalTo(USER_INCORRECT_FIELDS));
+    }
+
     @After
     public void tearDown() {
         UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
