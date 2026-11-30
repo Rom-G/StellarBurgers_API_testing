@@ -9,14 +9,14 @@ import org.junit.Test;
 import ru.stellarburgers.models.OrderCreateResponseModel;
 import ru.stellarburgers.models.UserAuthResponseModel;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
-import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.notNullValue;
+import static org.apache.http.HttpStatus.*;
+import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 import static org.junit.Assert.assertTrue;
+import static ru.stellarburgers.data.OrderData.ORDER_IDS_REQUIRED;
 import static ru.stellarburgers.data.UserData.*;
 import static ru.stellarburgers.data.UserData.EMAIL;
 import static ru.stellarburgers.steps.IngredientHelper.getRandom_idsIngredients;
@@ -74,6 +74,18 @@ public class OrderTest {
                 .statusCode(SC_UNAUTHORIZED)
                 .body("success", is(false))
                 .body("message", notNullValue());
+    }
+
+    @Test
+    @DisplayName("Check the order can't be created without ingredients")
+    @Description("The test verifies the processing of incorrect orders")
+    public void createOrderWithAuthWithoutIngredientsFailsTest() {
+        createOrder(new ArrayList<>(), accessToken)
+                .then()
+                .log().all()
+                .statusCode(SC_BAD_REQUEST)
+                .body("success", is(false))
+                .body("message", equalTo(ORDER_IDS_REQUIRED));
     }
 
     @After
