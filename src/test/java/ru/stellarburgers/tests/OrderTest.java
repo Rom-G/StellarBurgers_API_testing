@@ -15,12 +15,9 @@ import java.util.List;
 import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
-import static org.junit.Assert.assertTrue;
-import static ru.stellarburgers.data.OrderData.ORDER_IDS_REQUIRED;
+import static ru.stellarburgers.data.OrderData.*;
 import static ru.stellarburgers.data.UserData.*;
-import static ru.stellarburgers.data.UserData.EMAIL;
-import static ru.stellarburgers.steps.IngredientHelper.getRandom_idsIngredients;
-import static ru.stellarburgers.steps.IngredientHelper.getResponse_idsIngredients;
+import static ru.stellarburgers.steps.IngredientHelper.*;
 import static ru.stellarburgers.steps.OrderSteps.createOrder;
 import static ru.stellarburgers.steps.UserSteps.*;
 
@@ -86,6 +83,20 @@ public class OrderTest {
                 .statusCode(SC_BAD_REQUEST)
                 .body("success", is(false))
                 .body("message", equalTo(ORDER_IDS_REQUIRED));
+    }
+
+    @Test
+    @DisplayName("Check the order can't be created with invalid id of ingredient")
+    @Description("The test verifies the processing of incorrect orders")
+    public void createOrderWithAuthAndInvalidIngredientFailsTest() {
+        List<String> invalidIngredients = new ArrayList<>(
+                List.of(INVALID_INGREDIENT_HASH_RANDOM,
+                        INVALID_INGREDIENT_HASH_RANDOM_ALT));
+
+        createOrder(invalidIngredients, accessToken)
+                .then()
+                .log().all()
+                .statusCode(SC_INTERNAL_SERVER_ERROR);
     }
 
     @After
