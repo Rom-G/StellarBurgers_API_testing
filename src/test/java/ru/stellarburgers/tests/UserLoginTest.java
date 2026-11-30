@@ -9,6 +9,7 @@ import io.qameta.allure.Description;
 import ru.stellarburgers.models.*;
 
 import static org.apache.http.HttpStatus.*;
+import static org.hamcrest.Matchers.equalTo;
 import static org.junit.Assert.*;
 import static ru.stellarburgers.data.UserData.*;
 import static ru.stellarburgers.steps.UserSteps.*;
@@ -33,6 +34,19 @@ public class UserLoginTest {
         assertNotNull("RefreshToken is null", userAuthed.getRefreshToken());
         assertEquals("The email in the response is different", EMAIL, userAuthed.getUser().getEmail());
         assertEquals("The name in the response is different", NAME, userAuthed.getUser().getName());
+    }
+
+    @Test
+    @DisplayName("Check impossible of logging in with invalid login")
+    @Description("The test checks the handling of incorrect requests")
+    public void loginWithInvalidLoginFailsTest() {
+        loginUser(EMAIL_UNREGISTERED, PASSWORD)
+                .then()
+                .log().all()
+                .statusCode(SC_UNAUTHORIZED)
+                .body("success", equalTo(false))
+                .and()
+                .body("message", equalTo(USER_INCORRECT_FIELDS));
     }
 
     @After
