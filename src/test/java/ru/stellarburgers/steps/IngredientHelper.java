@@ -54,4 +54,15 @@ public class IngredientHelper {
 
         return result;
     }
+
+    @Step("Get the _id of ingredients from response")
+    public static List<String> getResponse_idsIngredients(List<IngredientModel> ingredients) {
+        List<String> result = new ArrayList<>();
+
+        for (IngredientModel ing : ingredients) {
+            result.add(ing.get_id());
+        }
+
+        return result;
+    }
 }
