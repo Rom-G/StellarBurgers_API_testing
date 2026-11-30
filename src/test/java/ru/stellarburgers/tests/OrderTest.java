@@ -3,6 +3,7 @@ package ru.stellarburgers.tests;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import ru.stellarburgers.models.OrderCreateResponseModel;
@@ -11,6 +12,9 @@ import ru.stellarburgers.models.UserAuthResponseModel;
 import java.util.List;
 
 import static org.apache.http.HttpStatus.SC_CREATED;
+import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.Assert.*;
 import static org.junit.Assert.assertTrue;
 import static ru.stellarburgers.data.UserData.*;
@@ -18,8 +22,7 @@ import static ru.stellarburgers.data.UserData.EMAIL;
 import static ru.stellarburgers.steps.IngredientHelper.getRandom_idsIngredients;
 import static ru.stellarburgers.steps.IngredientHelper.getResponse_idsIngredients;
 import static ru.stellarburgers.steps.OrderSteps.createOrder;
-import static ru.stellarburgers.steps.UserSteps.loginUser;
-import static ru.stellarburgers.steps.UserSteps.registerUser;
+import static ru.stellarburgers.steps.UserSteps.*;
 
 public class OrderTest {
 
@@ -59,5 +62,26 @@ public class OrderTest {
         assertEquals("The email is different", EMAIL, responseModel.getOrder().getOwner().getEmail());
         assertTrue("The order number is zero", responseModel.getOrder().getNumber() > 0);
         assertTrue("The price of the order is zero", responseModel.getOrder().getPrice() > 0.009999f);
+    }
+
+    @Test
+    @DisplayName("Check that the order can't be created without authorization")
+    @Description("the test checks the not ability to place an order before authorization")
+    public void createOrderWithoutAuthWithIngredientsFailsTest() {
+        createOrder(ingredients, null)
+                .then()
+                .log().all()
+                .statusCode(SC_UNAUTHORIZED)
+                .body("success", is(false))
+                .body("message", notNullValue());
+    }
+
+    @After
+    public void tearDown() {
+        UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
+
+        if (userAuthed.isSuccess()) {
+            deleteUser(userAuthed.getAccessToken());
+        }
     }
 }
