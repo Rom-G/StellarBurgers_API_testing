@@ -1,9 +1,11 @@
 package ru.stellarburgers.tests;
 
 import io.restassured.response.Response;
+import org.junit.After;
 import org.junit.Test;
 import io.qameta.allure.junit4.DisplayName;
 import io.qameta.allure.Description;
+import ru.stellarburgers.models.UserAuthResponseModel;
 import ru.stellarburgers.models.UserRegisterResponseModel;
 
 import static org.apache.http.HttpStatus.*;
@@ -41,5 +43,14 @@ public class UserRegistrationTest {
                 .statusCode(SC_FORBIDDEN)
                 .body("success", is(false))
                 .body("message", equalTo(USER_ALREADY_EXISTS));
+    }
+
+    @After
+    public void tearDown() {
+        UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
+
+        if (userAuthed.isSuccess()) {
+            deleteUser(userAuthed.getAccessToken());
+        }
     }
 }
