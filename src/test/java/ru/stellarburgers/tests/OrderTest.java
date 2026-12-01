@@ -88,7 +88,7 @@ public class OrderTest {
 
     @Test
     @DisplayName("Check the order can't be created with invalid id of ingredient")
-    @Description("The test verifies the processing of incorrect orders")
+    @Description("Current behavior: server returns 500 (BUG-002). Expected after fix: 400/422")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
         List<String> invalidIngredients = new ArrayList<>(
                 List.of(INVALID_INGREDIENT_HASH_RANDOM,
