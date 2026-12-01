@@ -50,10 +50,6 @@ public class UserRegistrationEmptyFieldTest {
 
     @After
     public void tearDown() {
-        UserAuthResponseModel userAuthed = loginUser(email, password).as(UserAuthResponseModel.class);
-
-        if (userAuthed.isSuccess()) {
-            deleteUser(userAuthed.getAccessToken());
-        }
+        tearDownUser();
     }
 }
