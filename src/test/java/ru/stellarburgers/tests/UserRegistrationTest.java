@@ -47,10 +47,6 @@ public class UserRegistrationTest {
 
     @After
     public void tearDown() {
-        UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
-
-        if (userAuthed.isSuccess()) {
-            deleteUser(userAuthed.getAccessToken());
-        }
+        tearDownUser();
     }
 }
