@@ -1,11 +1,13 @@
 package ru.stellarburgers.tests;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Test;
-import io.qameta.allure.junit4.DisplayName;
-import io.qameta.allure.Description;
-import ru.stellarburgers.models.UserAuthResponseModel;
 import ru.stellarburgers.models.UserRegisterResponseModel;
 
 import static org.apache.http.HttpStatus.*;
@@ -15,11 +17,14 @@ import static org.junit.Assert.*;
 import static ru.stellarburgers.data.UserData.*;
 import static ru.stellarburgers.steps.UserSteps.*;
 
+@Epic("User management")
+@Feature("Registration")
 public class UserRegistrationTest {
 
     @Test
     @DisplayName("Check a user can be registered")
     @Description("Basic test for /api/auth/register endpoint")
+    @Story("Successful registration")
     public void registerUserSuccessTest() {
         Response response = registerUser(EMAIL, PASSWORD, NAME);
         UserRegisterResponseModel userRegistered = response.as(UserRegisterResponseModel.class);
@@ -36,6 +41,7 @@ public class UserRegistrationTest {
     @Test
     @DisplayName("Check the existing user cannot be registered")
     @Description("The test verifies that it is impossible to create duplicates of users")
+    @Story("Registration of existing user is rejected")
     public void registerExistingUserFailsTest() {
         registerUser(EMAIL, PASSWORD, NAME);
         registerUser(EMAIL, PASSWORD, NAME)
