@@ -1,8 +1,6 @@
 package ru.stellarburgers.tests;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Issue;
-import io.qameta.allure.Severity;
+import io.qameta.allure.*;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.After;
@@ -26,6 +24,8 @@ import static ru.stellarburgers.steps.IngredientHelper.*;
 import static ru.stellarburgers.steps.OrderSteps.createOrder;
 import static ru.stellarburgers.steps.UserSteps.*;
 
+@Epic("Orders")
+@Feature("Order creation")
 public class OrderTest {
 
     private List<String> ingredients;
@@ -45,6 +45,7 @@ public class OrderTest {
     @Test
     @DisplayName("Check the creation of an order with authorization with ingredients")
     @Description("Basic test for /api/orders endpoint")
+    @Story("Order with ingredients (authorized user)")
     public void createOrderWithAuthAndIngredientsSuccessTest() {
         Response response = createOrder(ingredients, accessToken);
         OrderCreateResponseModel responseModel = response.as(OrderCreateResponseModel.class);
@@ -74,6 +75,7 @@ public class OrderTest {
     @Description("the test checks the not ability to place an order before authorization")
     @Severity(CRITICAL)
     @Issue("BUG-001")
+    @Story("Order without authorization is rejected")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
         createOrder(ingredients, null)
                 .then()
@@ -86,6 +88,7 @@ public class OrderTest {
     @Test
     @DisplayName("Check the order can't be created without ingredients")
     @Description("The test verifies the processing of incorrect orders")
+    @Story("Order without authorization is rejected")
     public void createOrderWithAuthWithoutIngredientsFailsTest() {
         createOrder(new ArrayList<>(), accessToken)
                 .then()
@@ -100,6 +103,7 @@ public class OrderTest {
     @Description("Current behavior: server returns 500. Expected after fix: 400/422")
     @Severity(MINOR)
     @Issue("BUG-002")
+    @Story("Order with invalid ingredient id")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
         List<String> invalidIngredients = new ArrayList<>(
                 List.of(INVALID_INGREDIENT_HASH_RANDOM,
