@@ -67,12 +67,12 @@ public class OrderTest {
         assertTrue("The price of the order is zero", responseModel.getOrder().getPrice() > 0);
     }
 
-    @Issue("BUG-001")
-    @Severity(CRITICAL)
     @Ignore("BUG-001: the server creates an order without authorization (401 expected). The test will be enabled after the fix")
     @Test
     @DisplayName("Check that the order can't be created without authorization")
     @Description("the test checks the not ability to place an order before authorization")
+    @Severity(CRITICAL)
+    @Issue("BUG-001")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
         createOrder(ingredients, null)
                 .then()
@@ -94,11 +94,11 @@ public class OrderTest {
                 .body("message", equalTo(ORDER_IDS_REQUIRED));
     }
 
-    @Issue("BUG-002")
-    @Severity(MINOR)
     @Test
     @DisplayName("Check the order can't be created with invalid id of ingredient")
-    @Description("Current behavior: server returns 500 (BUG-002). Expected after fix: 400/422")
+    @Description("Current behavior: server returns 500. Expected after fix: 400/422")
+    @Severity(MINOR)
+    @Issue("BUG-002")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
         List<String> invalidIngredients = new ArrayList<>(
                 List.of(INVALID_INGREDIENT_HASH_RANDOM,
