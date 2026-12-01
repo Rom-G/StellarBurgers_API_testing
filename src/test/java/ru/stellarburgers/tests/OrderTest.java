@@ -33,7 +33,8 @@ public class OrderTest {
                 .as(UserAuthResponseModel.class)
                 .getAccessToken();
 
-        ingredients =  getRandom_idsIngredients(4, 123L);
+        final long SEED = 123L;
+        ingredients = getRandomIngredientIds(4, SEED);
     }
 
     @Test
@@ -42,7 +43,7 @@ public class OrderTest {
     public void createOrderWithAuthAndIngredientsSuccessTest() {
         Response response = createOrder(ingredients, accessToken);
         OrderCreateResponseModel responseModel = response.as(OrderCreateResponseModel.class);
-        List<String> actual_idsIngredients = getResponse_idsIngredients(responseModel.getOrder().getIngredients());
+        List<String> actualIngredientIds = extractIngredientIds(responseModel.getOrder().getIngredients());
 
         response.then().log().all().statusCode(SC_CREATED);
         assertTrue("Success is not true", responseModel.isSuccess());
@@ -52,13 +53,13 @@ public class OrderTest {
 
         for (String ing : ingredients) {
             assertTrue("There is no " + ing + " in the ingredients list",
-                    actual_idsIngredients.contains(ing));
+                    actualIngredientIds.contains(ing));
         }
 
         assertEquals("The user's name is different", NAME, responseModel.getOrder().getOwner().getName());
         assertEquals("The email is different", EMAIL, responseModel.getOrder().getOwner().getEmail());
         assertTrue("The order number is zero", responseModel.getOrder().getNumber() > 0);
-        assertTrue("The price of the order is zero", responseModel.getOrder().getPrice() > 0.009999f);
+        assertTrue("The price of the order is zero", responseModel.getOrder().getPrice() > 0);
     }
 
     @Test
@@ -101,10 +102,6 @@ public class OrderTest {
 
     @After
     public void tearDown() {
-        UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
-
-        if (userAuthed.isSuccess()) {
-            deleteUser(userAuthed.getAccessToken());
-        }
+        tearDownUser();
     }
 }
