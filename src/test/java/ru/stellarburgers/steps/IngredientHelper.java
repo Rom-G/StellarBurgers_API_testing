@@ -33,7 +33,7 @@ public class IngredientHelper {
     }
 
     @Step("Get the _id of random ingredients by quantity")
-    public static List<String> getRandom_idsIngredients(int count, long seed) {
+    public static List<String> getRandomIngredientIds(int count, long seed) {
         List<IngredientModel> list = getCachedIngredients();
 
         if (list.isEmpty()) {
@@ -56,7 +56,7 @@ public class IngredientHelper {
     }
 
     @Step("Get the _id of ingredients from response")
-    public static List<String> getResponse_idsIngredients(List<IngredientModel> ingredients) {
+    public static List<String> extractIngredientIds(List<IngredientModel> ingredients) {
         List<String> result = new ArrayList<>();
 
         for (IngredientModel ing : ingredients) {
