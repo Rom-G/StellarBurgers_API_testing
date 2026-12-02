@@ -5,7 +5,6 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.qameta.allure.junit4.DisplayName;
-import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -51,10 +50,5 @@ public class UserRegistrationEmptyFieldTest {
                 .body("success", equalTo(false))
                 .and()
                 .body("message", equalTo(USER_REQUIRED_FIELDS));
-    }
-
-    @After
-    public void tearDown() {
-        tearDownUser();
     }
 }
