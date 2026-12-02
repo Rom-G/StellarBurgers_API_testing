@@ -14,7 +14,7 @@ import static ru.stellarburgers.data.OrderData.ORDER_CREATE_PATH;
 public class OrderSteps {
 
     @Step("Send POST request to /api/orders")
-    public static Response createOrder(List<String> _idsIngredients, String accessToken) {
+    public static Response createOrder(List<String> ingredientIds, String accessToken) {
         RequestSpecification requestSpec = accessToken == null ?
                 ApiClient.getBaseSpec() :
                 ApiClient.getAuthSpec(accessToken);
@@ -22,7 +22,7 @@ public class OrderSteps {
         return given()
                 .log().all()
                 .spec(requestSpec)
-                .body(new OrderCreateRequestModel(_idsIngredients))
+                .body(new OrderCreateRequestModel(ingredientIds))
                 .when()
                 .post(ORDER_CREATE_PATH);
     }
