@@ -17,7 +17,7 @@ import static ru.stellarburgers.steps.UserSteps.*;
 @Epic("User management")
 @Feature("Registration")
 @RunWith(Parameterized.class)
-public class UserRegistrationEmptyFieldTest {
+public class UserRegistrationEmptyFieldTest extends BaseTest {
 
     private final String email;
     private final String password;
