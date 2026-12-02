@@ -2,7 +2,6 @@ package ru.stellarburgers.steps;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import ru.stellarburgers.models.UserAuthResponseModel;
 import ru.stellarburgers.models.UserRequestModel;
 import ru.stellarburgers.utils.ApiClient;
 
@@ -40,13 +39,5 @@ public class UserSteps {
                 .spec(ApiClient.getAuthSpec(accessToken))
                 .when()
                 .delete(USER_PATH);
-    }
-
-    public static void tearDownUser() {
-        UserAuthResponseModel userAuthed = loginUser(EMAIL, PASSWORD).as(UserAuthResponseModel.class);
-
-        if (userAuthed.isSuccess()) {
-            deleteUser(userAuthed.getAccessToken());
-        }
     }
 }
