@@ -3,7 +3,6 @@ package ru.stellarburgers.tests;
 import io.qameta.allure.*;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -113,10 +112,5 @@ public class OrderTest {
                 .then()
                 .log().all()
                 .statusCode(SC_INTERNAL_SERVER_ERROR);
-    }
-
-    @After
-    public void tearDown() {
-        tearDownUser();
     }
 }
