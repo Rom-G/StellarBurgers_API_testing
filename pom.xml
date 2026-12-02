@@ -88,6 +88,7 @@
                             </property>
                         </properties>
                         <systemPropertyVariables>
+                            <baseUri>https://stellarburgers.education-services.ru</baseUri>
                             <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                         </systemPropertyVariables>
                     </configuration>
