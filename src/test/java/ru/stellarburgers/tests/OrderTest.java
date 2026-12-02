@@ -25,7 +25,7 @@ import static ru.stellarburgers.steps.UserSteps.*;
 
 @Epic("Orders")
 @Feature("Order creation")
-public class OrderTest {
+public class OrderTest extends BaseTest {
 
     private List<String> ingredients;
     private String accessToken;
