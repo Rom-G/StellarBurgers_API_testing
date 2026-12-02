@@ -6,7 +6,11 @@ import io.restassured.specification.RequestSpecification;
 
 public class ApiClient {
 
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
+    private static final String DEFAULT_BASE_URL =
+            "https://stellarburgers.education-services.ru";
+
+    private static final String BASE_URL =
+            System.getProperty("baseUri", DEFAULT_BASE_URL);
 
     private static RequestSpecification baseSpec;
 
