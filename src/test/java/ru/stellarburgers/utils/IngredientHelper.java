@@ -1,4 +1,4 @@
-package ru.stellarburgers.steps;
+package ru.stellarburgers.utils;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;

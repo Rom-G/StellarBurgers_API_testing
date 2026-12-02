@@ -20,7 +20,7 @@ import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 import static ru.stellarburgers.data.OrderData.*;
 import static ru.stellarburgers.data.UserData.*;
-import static ru.stellarburgers.steps.IngredientHelper.*;
+import static ru.stellarburgers.utils.IngredientHelper.*;
 import static ru.stellarburgers.steps.OrderSteps.createOrder;
 import static ru.stellarburgers.steps.UserSteps.*;
 
