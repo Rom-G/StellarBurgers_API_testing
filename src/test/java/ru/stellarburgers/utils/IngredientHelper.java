@@ -6,7 +6,6 @@ import ru.stellarburgers.models.IngredientModel;
 import ru.stellarburgers.models.IngredientsResponseModel;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -44,14 +43,12 @@ public final class IngredientHelper {
             throw new IllegalArgumentException("Cannot pick more ingredients than available: " + list.size());
         }
 
-        Random random = new Random(seed);
         List<String> result = new ArrayList<>();
-        List<IngredientModel> shuffled = new ArrayList<>(list);
-        Collections.shuffle(shuffled, random);
-
-        for (int i = 0; i < count; i++) {
-            result.add(shuffled.get(i).get_id());
-        }
+        new Random(seed)
+                .ints(count, 0, list.size())
+                .mapToObj(list::get)
+                .map(IngredientModel::get_id)
+                .forEach(result::add);
 
         return result;
     }
