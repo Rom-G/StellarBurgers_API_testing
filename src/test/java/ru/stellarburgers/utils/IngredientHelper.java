@@ -13,7 +13,9 @@ import java.util.Random;
 import static io.restassured.RestAssured.given;
 import static ru.stellarburgers.data.OrderData.INGREDIENTS_GET_PATH;
 
-public class IngredientHelper {
+public final class IngredientHelper {
+
+    private IngredientHelper() { }
 
     private static List<IngredientModel> cachedIngredients = null;
 
