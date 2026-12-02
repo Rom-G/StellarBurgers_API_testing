@@ -9,7 +9,6 @@ import java.util.Properties;
 import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
-import ru.stellarburgers.client.ApiClient;
 
 public final class AllureEnvironmentWriter implements TestRule {
 

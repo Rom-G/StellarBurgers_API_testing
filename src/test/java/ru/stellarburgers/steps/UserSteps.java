@@ -4,7 +4,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import ru.stellarburgers.models.UserAuthResponseModel;
 import ru.stellarburgers.models.UserRequestModel;
-import ru.stellarburgers.client.ApiClient;
+import ru.stellarburgers.utils.ApiClient;
 
 import static io.restassured.RestAssured.given;
 import static ru.stellarburgers.data.UserData.*;

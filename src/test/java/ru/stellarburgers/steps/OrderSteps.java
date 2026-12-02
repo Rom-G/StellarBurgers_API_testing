@@ -5,7 +5,7 @@ import java.util.List;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import ru.stellarburgers.client.ApiClient;
+import ru.stellarburgers.utils.ApiClient;
 import ru.stellarburgers.models.OrderCreateRequestModel;
 
 import static io.restassured.RestAssured.given;

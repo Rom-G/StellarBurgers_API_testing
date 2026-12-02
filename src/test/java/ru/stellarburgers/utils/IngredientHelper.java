@@ -2,7 +2,6 @@ package ru.stellarburgers.utils;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import ru.stellarburgers.client.ApiClient;
 import ru.stellarburgers.models.IngredientModel;
 import ru.stellarburgers.models.IngredientsResponseModel;
 
