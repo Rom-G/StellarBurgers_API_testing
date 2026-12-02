@@ -18,7 +18,7 @@ import static ru.stellarburgers.steps.UserSteps.*;
 
 @Epic("User management")
 @Feature("Registration")
-public class UserRegistrationTest {
+public class UserRegistrationTest extends BaseTest {
 
     @Test
     @DisplayName("Check a user can be registered")
