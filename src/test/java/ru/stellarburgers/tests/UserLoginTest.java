@@ -8,7 +8,6 @@ import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.After;
 import ru.stellarburgers.models.*;
 
 import static org.apache.http.HttpStatus.*;
@@ -68,10 +67,5 @@ public class UserLoginTest {
                 .body("success", equalTo(false))
                 .and()
                 .body("message", equalTo(USER_INCORRECT_FIELDS));
-    }
-
-    @After
-    public void tearDown() {
-        tearDownUser();
     }
 }
