@@ -8,6 +8,7 @@ import ru.stellarburgers.models.IngredientsResponseModel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.given;
 import static ru.stellarburgers.data.OrderData.INGREDIENTS_GET_PATH;
@@ -55,12 +56,8 @@ public final class IngredientHelper {
 
     @Step("Get the _id of ingredients from response")
     public static List<String> extractIngredientIds(List<IngredientModel> ingredients) {
-        List<String> result = new ArrayList<>();
-
-        for (IngredientModel ing : ingredients) {
-            result.add(ing.get_id());
-        }
-
-        return result;
+        return ingredients.stream()
+                .map(IngredientModel::get_id)
+                .collect(Collectors.toList());
     }
 }
