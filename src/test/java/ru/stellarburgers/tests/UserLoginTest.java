@@ -18,7 +18,7 @@ import static ru.stellarburgers.steps.UserSteps.*;
 
 @Epic("User management")
 @Feature("Authorization")
-public class UserLoginTest {
+public class UserLoginTest extends BaseTest {
 
     @Before
     public void setUp() {
