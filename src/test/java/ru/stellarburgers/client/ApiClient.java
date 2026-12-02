@@ -4,24 +4,18 @@ import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
-public class ApiClient {
+public final class ApiClient {
 
-    private static final String DEFAULT_BASE_URL =
-            "https://stellarburgers.education-services.ru";
+    public static final String BASE_URL =
+            System.getProperty("baseUri", "https://stellarburgers.education-services.ru");
 
-    private static final String BASE_URL =
-            System.getProperty("baseUri", DEFAULT_BASE_URL);
-
-    private static RequestSpecification baseSpec;
+    private ApiClient() { }
 
     public static RequestSpecification getBaseSpec() {
-        if (baseSpec == null) {
-            baseSpec = new RequestSpecBuilder()
-                    .setBaseUri(BASE_URL)
-                    .setContentType(ContentType.JSON)
-                    .build();
-        }
-        return baseSpec;
+        return new RequestSpecBuilder()
+                .setBaseUri(BASE_URL)
+                .setContentType(ContentType.JSON)
+                .build();
     }
 
     public static RequestSpecification getAuthSpec(String token) {
