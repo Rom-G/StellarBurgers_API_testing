@@ -6,7 +6,6 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
-import org.junit.After;
 import org.junit.Test;
 import ru.stellarburgers.models.UserRegisterResponseModel;
 
@@ -50,10 +49,5 @@ public class UserRegistrationTest {
                 .statusCode(SC_FORBIDDEN)
                 .body("success", is(false))
                 .body("message", equalTo(USER_ALREADY_EXISTS));
-    }
-
-    @After
-    public void tearDown() {
-        tearDownUser();
     }
 }
