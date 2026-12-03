@@ -108,6 +108,11 @@
                     <version>2.17.0</version>
                     <configuration>
                         <reportVersion>2.15.0</reportVersion>
+                        <executorInfo>
+                            <name>Local run</name>
+                            <buildName>Stellar Burgers API Tests</buildName>
+                            <reportName>Stellar Burgers — API Tests (JUnit 4)</reportName>
+                        </executorInfo>
                     </configuration>
                 </plugin>
             </plugins>
