@@ -1,10 +1,11 @@
 package ru.stellarburgers.tests;
 
 import io.qameta.allure.*;
+import io.qameta.allure.Severity;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
+import org.junit.Assume;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import ru.stellarburgers.models.OrderCreateResponseModel;
 import ru.stellarburgers.models.UserAuthResponseModel;
@@ -68,7 +69,6 @@ public class OrderTest extends BaseTest {
         assertTrue("The price of the order is zero", responseModel.getOrder().getPrice() > 0);
     }
 
-    @Ignore("BUG-001: the server creates an order without authorization (401 expected). The test will be enabled after the fix")
     @Test
     @DisplayName("Check that the order can't be created without authorization")
     @Description("the test checks the not ability to place an order before authorization")
@@ -76,6 +76,10 @@ public class OrderTest extends BaseTest {
     @Issue("BUG-001")
     @Story("Order without authorization is rejected")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
+        Allure.label("severity", "critical");
+        Assume.assumeTrue("BUG-001: the server creates an order without authorization (401 expected). " +
+                "The test will be enabled after the fix", false);
+
         createOrder(ingredients, null)
                 .then()
                 .log().all()
@@ -104,6 +108,8 @@ public class OrderTest extends BaseTest {
     @Issue("BUG-002")
     @Story("Order with invalid ingredient id")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
+        Allure.label("severity", "minor");
+
         List<String> invalidIngredients = new ArrayList<>(
                 List.of(INVALID_INGREDIENT_HASH_RANDOM,
                         INVALID_INGREDIENT_HASH_RANDOM_ALT));
