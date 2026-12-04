@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.yandex.praktikum</groupId>
-    <artifactId>API_test</artifactId>
+    <artifactId>stellarburgers-api-tests</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
