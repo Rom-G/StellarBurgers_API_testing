@@ -1,7 +1,6 @@
 package ru.stellarburgers.tests;
 
 import io.qameta.allure.*;
-import io.qameta.allure.Severity;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.Assume;
@@ -13,8 +12,6 @@ import ru.stellarburgers.models.UserAuthResponseModel;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.qameta.allure.SeverityLevel.CRITICAL;
-import static io.qameta.allure.SeverityLevel.MINOR;
 import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
@@ -72,7 +69,6 @@ public class OrderTest extends BaseTest {
     @Test
     @DisplayName("Check that the order can't be created without authorization")
     @Description("the test checks the not ability to place an order before authorization")
-    @Severity(CRITICAL)
     @Issue("BR-001")
     @Story("Order without authorization is rejected")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
@@ -91,7 +87,7 @@ public class OrderTest extends BaseTest {
     @Test
     @DisplayName("Check the order can't be created without ingredients")
     @Description("The test verifies the processing of incorrect orders")
-    @Story("Order without authorization is rejected")
+    @Story("Order without ingredients is rejected")
     public void createOrderWithAuthWithoutIngredientsFailsTest() {
         createOrder(new ArrayList<>(), accessToken)
                 .then()
@@ -104,7 +100,6 @@ public class OrderTest extends BaseTest {
     @Test
     @DisplayName("Check the order can't be created with invalid id of ingredient")
     @Description("Current behavior: server returns 500. Expected after fix: 400/422")
-    @Severity(MINOR)
     @Issue("BR-002")
     @Story("Order with invalid ingredient id")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
