@@ -73,11 +73,11 @@ public class OrderTest extends BaseTest {
     @DisplayName("Check that the order can't be created without authorization")
     @Description("the test checks the not ability to place an order before authorization")
     @Severity(CRITICAL)
-    @Issue("BUG-001")
+    @Issue("BR-001")
     @Story("Order without authorization is rejected")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
         Allure.label("severity", "critical");
-        Assume.assumeTrue("BUG-001: the server creates an order without authorization (401 expected). " +
+        Assume.assumeTrue("BR-001: the server creates an order without authorization (401 expected). " +
                 "The test will be enabled after the fix", false);
 
         createOrder(ingredients, null)
@@ -105,7 +105,7 @@ public class OrderTest extends BaseTest {
     @DisplayName("Check the order can't be created with invalid id of ingredient")
     @Description("Current behavior: server returns 500. Expected after fix: 400/422")
     @Severity(MINOR)
-    @Issue("BUG-002")
+    @Issue("BR-002")
     @Story("Order with invalid ingredient id")
     public void createOrderWithAuthAndInvalidIngredientFailsTest() {
         Allure.label("severity", "minor");
