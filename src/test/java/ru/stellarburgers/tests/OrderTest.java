@@ -68,7 +68,7 @@ public class OrderTest extends BaseTest {
 
     @Test
     @DisplayName("Check that the order can't be created without authorization")
-    @Description("the test checks the not ability to place an order before authorization")
+    @Description("The test verifies that an order cannot be placed before authorization")
     @Issue("BR-001")
     @Story("Order without authorization is rejected")
     public void createOrderWithoutAuthWithIngredientsFailsTest() {
