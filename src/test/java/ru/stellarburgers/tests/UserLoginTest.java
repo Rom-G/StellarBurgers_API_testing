@@ -42,7 +42,7 @@ public class UserLoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Check impossible of logging in with invalid login")
+    @DisplayName("Check that logging in with an invalid login fails")
     @Description("The test checks the handling of incorrect requests")
     @Story("Login with invalid credentials")
     public void loginWithInvalidLoginFailsTest() {
@@ -56,7 +56,7 @@ public class UserLoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Check impossible of logging in with invalid password")
+    @DisplayName("Check that logging in with an invalid password fails")
     @Description("The test checks the handling of incorrect requests")
     @Story("Login with invalid credentials")
     public void loginWithInvalidPasswordFailsTest() {
