@@ -1,0 +1,63 @@
+package ru.stellarburgers.utils;
+
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
+import ru.stellarburgers.models.IngredientModel;
+import ru.stellarburgers.models.IngredientsResponseModel;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+
+import static io.restassured.RestAssured.given;
+import static ru.stellarburgers.data.OrderData.INGREDIENTS_GET_PATH;
+
+public final class IngredientHelper {
+
+    private IngredientHelper() { }
+
+    private static List<IngredientModel> cachedIngredients = null;
+
+    @Step("Send GET request to /api/ingredients")
+    public static List<IngredientModel> getCachedIngredients() {
+        if (cachedIngredients == null) {
+            Response response = given()
+                    .spec(ApiClient.getBaseSpec())
+                    .get(INGREDIENTS_GET_PATH);
+
+            IngredientsResponseModel ingredientsResponseModel = response.as(IngredientsResponseModel.class);
+            cachedIngredients = ingredientsResponseModel.getData();
+        }
+
+        return cachedIngredients;
+    }
+
+    @Step("Get the _id of random ingredients by quantity")
+    public static List<String> getRandomIngredientIds(int count, long seed) {
+        List<IngredientModel> list = getCachedIngredients();
+
+        if (list.isEmpty()) {
+            throw new IllegalStateException("No ingredients available");
+        }
+        if (count > list.size()) {
+            throw new IllegalArgumentException("Cannot pick more ingredients than available: " + list.size());
+        }
+
+        List<String> result = new ArrayList<>();
+        new Random(seed)
+                .ints(count, 0, list.size())
+                .mapToObj(list::get)
+                .map(IngredientModel::get_id)
+                .forEach(result::add);
+
+        return result;
+    }
+
+    @Step("Get the _id of ingredients from response")
+    public static List<String> extractIngredientIds(List<IngredientModel> ingredients) {
+        return ingredients.stream()
+                .map(IngredientModel::get_id)
+                .collect(Collectors.toList());
+    }
+}
